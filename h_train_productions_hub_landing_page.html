@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H Train Productions // ISOLATION — Killik River Survival Audio Drama</title>
+  <style>
+    /* =====================================================================
+       H TRAIN PRODUCTIONS // RUGGED NORTHERN-SURVIVAL DESIGN SYSTEM
+       ===================================================================== */
+    :root {
+      --bg-obsidian: #0d1014;
+      --bg-slate: #141920;
+      --bg-card: #1b222c;
+      --bg-card-elevated: #222b38;
+      --border-iron: #2d3746;
+      --border-steel: #3c495d;
+
+      --text-ice: #f3f6f9;
+      --text-mist: #b6c2cf;
+      --text-lichen: #7e8d9e;
+
+      --accent-amber: #e09b2d;
+      --accent-amber-bright: #f4b443;
+      --accent-ember: #b83a2d;
+      --accent-pine: #4f8a6e;
+      --accent-glacier: #6ba4c9;
+
+      --manila-hi: #e9d2a1;
+      --manila-mid: #d3b47a;
+      --manila-ink: #1e1912;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-ice);
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(224, 155, 45, 0.08), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(107, 164, 201, 0.07), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(184, 58, 45, 0.06), transparent 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* =====================================================================
+       1. TOP NAVIGATION BAR
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 16, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-iron);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(224, 155, 45, 0.22), rgba(184, 58, 45, 0.16));
+      border: 1px solid rgba(244, 180, 67, 0.5);
+      color: var(--accent-amber-bright);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-ice);
+    }
+
+    .brand-origin {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-lichen);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-mist);
+      padding: 7px 10px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-card);
+      color: var(--text-ice);
+    }
+
+    .nav-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-steel);
+      background: var(--bg-card);
+      color: var(--text-ice);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-toggle-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 10px 18px 16px;
+      border-top: 1px solid var(--border-iron);
+      background: var(--bg-slate);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer a {
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mist);
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--text-ice);
+      border-color: var(--border-steel);
+    }
+
+    /* =====================================================================
+       BUTTONS & BADGES
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border-steel);
+      background: var(--bg-card);
+      color: var(--text-ice);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-elevated);
+      border-color: #546680;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber-bright);
+      color: #110e09;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-amber-bright);
+    }
+
+    .btn-dossier {
+      background: linear-gradient(180deg, var(--manila-hi) 0%, var(--manila-mid) 100%);
+      border-color: #f3e2bc;
+      color: var(--manila-ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-dossier:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .mono-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent-amber-bright);
+      margin: 0 0 8px;
+      display: block;
+    }
+
+    .section-block {
+      padding: 52px 0;
+      border-top: 1px solid rgba(45, 55, 70, 0.72);
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-mist);
+    }
+
+    /* =====================================================================
+       2. HERO SECTION
+       ===================================================================== */
+    .hero-wrap {
+      padding: 38px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1.45fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    .hero-main {
+      background: linear-gradient(160deg, rgba(27, 34, 44, 0.94) 0%, rgba(18, 23, 30, 0.96) 100%);
+      border: 1px solid var(--border-iron);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    @media (min-width: 768px) {
+      .hero-main {
+        padding: 32px;
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .premiere-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(224, 155, 45, 0.16);
+      border: 1px solid rgba(244, 180, 67, 0.55);
+      color: var(--accent-amber-bright);
+    }
+
+    .coord-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(107, 164, 201, 0.12);
+      border: 1px solid rgba(107, 164, 201, 0.35);
+      color: #b7dcf2;
+    }
+
+    .hero-title {
+      margin: 10px 0 10px;
+      font-size: clamp(28px, 4.6vw, 46px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-mist);
+      max-width: 64ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .access-note-box {
+      background: rgba(13, 16, 20, 0.72);
+      border: 1px solid var(--border-iron);
+      border-left: 3.5px solid var(--accent-glacier);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-mist);
+    }
+
+    .access-note-box strong {
+      color: var(--text-ice);
+    }
+
+    .hero-side {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .side-card-title {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber-bright);
+    }
+
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(13, 16, 20, 0.55);
+      border: 1px solid var(--border-iron);
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-lichen);
+      display: block;
+    }
+
+    .spec-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ice);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* =====================================================================
+       3. SERIES & KILLIK RIVER CORRIDOR OVERVIEW
+       ===================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber-bright);
+    }
+
+    .info-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-mist);
+    }
+
+    .bullet-clean {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      color: var(--text-mist);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =====================================================================
+       4. INTERACTIVE 10-CONTESTANT PREVIEW STRIP
+       ===================================================================== */
+    .roster-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .roster-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: thin;
+    }
+
+    .contestant-card {
+      flex: 0 0 248px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .contestant-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-steel);
+      background: var(--bg-card-elevated);
+    }
+
+    .contestant-card.is-selected {
+      border-color: var(--accent-amber-bright);
+      background: #232c39;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .sector-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(224, 155, 45, 0.14);
+      color: var(--accent-amber-bright);
+      border: 1px solid rgba(244, 180, 67, 0.32);
+    }
+
+    .contestant-name {
+      margin: 8px 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-ice);
+    }
+
+    .contestant-archetype {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c7d3df;
+    }
+
+    .contestant-teaser {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-mist);
+      line-height: 1.45;
+    }
+
+    .spotlight-drawer {
+      margin-top: 12px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-steel);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 780px) {
+      .spotlight-drawer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 22px;
+      }
+    }
+
+    .spotlight-title {
+      margin: 4px 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .spotlight-copy {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-mist);
+      max-width: 72ch;
+    }
+
+    /* =====================================================================
+       5. 10-TRACK COMPANION ALBUM & EROCHNE COLLABORATION
+       ===================================================================== */
+    .album-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .album-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .tracklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .tracklist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(13, 16, 20, 0.58);
+      border: 1px solid var(--border-iron);
+      font-size: 12.5px;
+      color: var(--text-mist);
+    }
+
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(107, 164, 201, 0.14);
+      color: #b7dcf2;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       6. PATREON TIERS & ACCESS ARCHITECTURE
+       ===================================================================== */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 880px) {
+      .tiers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .tier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: 13px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tier-card.featured {
+      border-color: var(--accent-amber-bright);
+      background: linear-gradient(180deg, rgba(35, 43, 55, 0.96) 0%, rgba(25, 31, 40, 0.98) 100%);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-ice);
+      margin: 4px 0 8px;
+    }
+
+    .tier-price span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-lichen);
+    }
+
+    .gating-explainer {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .gating-explainer h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-ice);
+    }
+
+    .gating-explainer p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--text-mist);
+    }
+
+    .gating-explainer p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       7. FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-iron);
+      background: #0a0d10;
+      padding: 28px 0;
+      font-size: 12.5px;
+      color: var(--text-lichen);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--text-mist);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-amber-bright);
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-icon">HTP</span>
+        <span class="brand-text-group">
+          <span class="brand-name">H Train Productions</span>
+          <span class="brand-origin">Max Hansen • Powell, Wyoming</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#series-overview">Series Overview</a>
+        <a href="#contestant-roster">10-Contestant Roster &amp; Dossier Access</a>
+        <a href="#companion-album">10-Track Companion Album &amp; Erochne</a>
+        <a href="#patreon-tiers">Patreon Tiers</a>
+        <a href="#podcast-podbean">Podcast / Podbean</a>
+      </nav>
+
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        class="nav-toggle-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        MENU
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer">
+      <a href="#series-overview">Series Overview</a>
+      <a href="#contestant-roster">10-Contestant Roster &amp; Dossier Access</a>
+      <a href="#companion-album">10-Track Companion Album &amp; Erochne</a>
+      <a href="#patreon-tiers">Patreon Tiers</a>
+      <a href="#podcast-podbean">Podcast / Podbean</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         2. HERO SECTION
+         =================================================================== -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div>
+              <div class="hero-badges">
+                <span class="premiere-badge">Premieres January 15, 2027</span>
+                <span class="coord-badge">Killik River Corridor • Brooks Range • North Slope Borough, AK</span>
+              </div>
+
+              <h1 class="hero-title">ISOLATION — Eight Episodes at the Edge of the North Slope</h1>
+              <p class="hero-subtitle">
+                Produced by <strong>Max Hansen</strong> at <strong>H Train Productions</strong> in <strong>Powell, Wyoming</strong>. Ten contestants are inserted along the Killik River corridor and Brooks Range in Alaska's North Slope Borough—where shifting weather, scarce timber, and psychological strain turn every camp decision into a survival test.
+              </p>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#podcast-podbean" class="btn btn-primary">Listen on Podbean (Ep. 1 Teaser)</a>
+              <a href="#patreon-tiers" class="btn">Join on Patreon</a>
+              <a href="./isolation-10-contestants-dossiers.html" class="btn btn-dossier">
+                Open 10-Contestant Manila Folder Dossiers
+              </a>
+            </div>
+
+            <div class="access-note-box">
+              <strong>Public Showcase vs. Patreon Tier Gating:</strong> This hub page and public Podbean/Episode 1 teasers are open to everyone for discovery. Full contestant dossiers, early ad-free audio drops, companion concept album tracks, scripts, actor packets, and field visuals are gated to paid Patreon tiers inside Patreon's member posts—because a plain public web page alone cannot enforce paid subscription access without server-backed member verification.
+            </div>
+          </div>
+
+          <aside id="podcast-podbean" class="hero-side" aria-label="Podcast and Production Dispatch">
+            <div>
+              <p class="side-card-title">Broadcast &amp; Production Dispatch</p>
+              <ul class="spec-list">
+                <li class="spec-item">
+                  <span class="spec-label">Series Format &amp; Launch</span>
+                  <span class="spec-value">8-Episode Survival Audio Drama • Jan 15, 2027</span>
+                </li>
+                <li class="spec-item">
+                  <span class="spec-label">Primary Podcast Feed</span>
+                  <span class="spec-value">Podbean Public Feed + Early Patreon Audio</span>
+                </li>
+                <li class="spec-item">
+                  <span class="spec-label">Music &amp; Ensemble Bridge</span>
+                  <span class="spec-value">10-Track Concept Album + Erochne + Spring Showcase</span>
+                </li>
+                <li class="spec-item">
+                  <span class="spec-label">Studio Base</span>
+                  <span class="spec-value">H Train Productions • Powell, WY</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href="./isolation-10-contestants-dossiers.html" class="btn btn-dossier btn-sm" style="flex: 1 1 auto;">
+                Preview Dossier Desk (.html)
+              </a>
+              <a href="#patreon-tiers" class="btn btn-sm" style="flex: 1 1 auto;">
+                Compare Access Tiers
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SERIES & KILLIK RIVER CORRIDOR OVERVIEW
+         =================================================================== -->
+    <section id="series-overview" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-kicker">01 // Series Architecture &amp; Field Terrain</span>
+          <h2 class="section-title">Eight Episodes Along the Killik River Corridor</h2>
+          <p class="section-lead">
+            Set across the North Slope Borough and Brooks Range, <em>Isolation</em> pairs grounded survival mechanics with mounting psychological tension as autumn cold tightens across ten distinct sectors.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card">
+            <span class="card-tag">8-Episode Survival Thriller</span>
+            <h3>Escalating Cold, Scarcity &amp; Tension</h3>
+            <p>
+              Structured across eight serialized episodes launching January 15, 2027, following ten contestants as caloric deficits, wet weather, and isolation test every camp setup.
+            </p>
+            <ul class="bullet-clean">
+              <li>Serial audio drama pacing with immersive field soundscapes</li>
+              <li>Character-driven decisions across ten river and bench sectors</li>
+              <li>High stakes where small gear or shelter missteps compound</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag">North Slope &amp; Brooks Range</span>
+            <h3>Killik River Corridor Mechanics</h3>
+            <p>
+              Open tundra and braided river corridors mean contestants must read northern vegetation and terrain trade-offs rather than relying on thick southern timber.
+            </p>
+            <ul class="bullet-clean">
+              <li><strong>Willow:</strong> Riparian poles for windbreaks/frames; burns fast</li>
+              <li><strong>Dwarf Birch:</strong> Low mats/insulation; hot short fuel, slow to gather</li>
+              <li><strong>Spruce / Driftwood:</strong> Scarcer pockets or river wood; stronger coals</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag">Season Roadmap</span>
+            <h3>Winter Premiere to Spring Showcase</h3>
+            <p>
+              The January 15, 2027 audio drama launch connects directly into the 10-track companion album, Erochne studio sessions, and a spring choir &amp; band community showcase.
+            </p>
+            <ul class="bullet-clean">
+              <li>Jan 15, 2027: Series premiere &amp; early supporter drops</li>
+              <li>Companion release: Character-driven concept album &amp; stems</li>
+              <li>Spring culmination: Choir &amp; band community showcase</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. INTERACTIVE 10-CONTESTANT PREVIEW STRIP
+         ===================================================================== -->
+    <section id="contestant-roster" class="section-block">
+      <div class="container">
+        <div class="roster-toolbar">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="mono-kicker">02 // Ten Sectors • Applicant &amp; Vet Roster</span>
+            <h2 class="section-title">10-Contestant Roster &amp; Dossier Access</h2>
+            <p class="section-lead">
+              Select any contestant card below to inspect their sector teaser, or open the interactive manila folder file (<code>./isolation-10-contestants-dossiers.html</code>).
+            </p>
+          </div>
+
+          <a href="./isolation-10-contestants-dossiers.html" class="btn btn-dossier">
+            Open ./isolation-10-contestants-dossiers.html
+          </a>
+        </div>
+
+        <div id="roster-strip" class="roster-strip" role="listbox" aria-label="10 Contestants"></div>
+
+        <div id="roster-spotlight" class="spotlight-drawer" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. 10-TRACK COMPANION ALBUM & EROCHNE COLLABORATION
+         ===================================================================== -->
+    <section id="companion-album" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-kicker">03 // Original Score, Studio Tracking &amp; Live Ensemble</span>
+          <h2 class="section-title">10-Track Companion Concept Album &amp; Erochne Collaboration</h2>
+          <p class="section-lead">
+            Each contestant's arc inspires a dedicated track on the 10-track companion album, uniting live vocal and rhythm tracking with Erochne and building toward a spring choir &amp; band community showcase.
+          </p>
+        </div>
+
+        <div class="album-layout">
+          <div class="info-card">
+            <span class="card-tag">Character-Driven Tracklist (01–10)</span>
+            <h3>Ten Tracks Mapped to the Ten Sectors</h3>
+            <p>
+              Every contestant has a signature sonic motif reflecting their sector environment, survival loadout, and psychological arc along the Killik River.
+            </p>
+            <div id="album-tracklist" class="tracklist-grid"></div>
+          </div>
+
+          <div class="info-card">
+            <span class="card-tag">Studio &amp; Community Bridge</span>
+            <h3>Erochne Collaboration &amp; Spring Showcase</h3>
+            <p>
+              Tracked in collaboration with <strong>Erochne</strong>, the musical project pairs live vocal and rhythm studio sessions with textured northern arrangements before expanding to local ensemble performers in spring.
+            </p>
+            <ul class="bullet-clean">
+              <li><strong>Live Vocal &amp; Rhythm Tracking:</strong> Grounded percussion, rhythmic pulse, and expressive vocal leads recorded for raw emotional weight.</li>
+              <li><strong>Erochne Partnership:</strong> Blends atmospheric studio textures and dynamic arrangements tailored to each character's tension curve.</li>
+              <li><strong>Spring Choir &amp; Band Community Showcase:</strong> Brings choral voices and band arrangements together for a live community performance bridging the digital audio drama and local stage.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. PATREON TIERS & ACCESS ARCHITECTURE
+         ===================================================================== -->
+    <section id="patreon-tiers" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-kicker">04 // Supporter Access &amp; Content Gating</span>
+          <h2 class="section-title">Patreon Tiers &amp; Access Architecture</h2>
+          <p class="section-lead">
+            Clear boundaries between free public discovery on H Train Productions / Podbean and tier-gated audio, dossiers, and production files on Patreon.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="tier-card">
+            <div>
+              <span class="card-tag">Open Discovery</span>
+              <h3 style="margin: 4px 0 0; font-size: 19px; font-weight: 800;">Public Hub</h3>
+              <div class="tier-price">$0 <span>/ free public access</span></div>
+              <p style="margin: 0 0 12px; font-size: 13px; color: var(--text-mist);">
+                Designed to introduce new listeners to <em>Isolation</em>, H Train Productions, and the upcoming January 15, 2027 premiere.
+              </p>
+              <ul class="bullet-clean">
+                <li>Series overview, Killik River lore &amp; release roadmap</li>
+                <li>Public Episode 1 &amp; Podbean teaser access</li>
+                <li>High-level 10-contestant teaser roster</li>
+              </ul>
+            </div>
+            <a href="#podcast-podbean" class="btn btn-sm">Explore Public Teasers</a>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <span class="card-tag">Supporter Tier</span>
+              <h3 style="margin: 4px 0 0; font-size: 19px; font-weight: 800;">Basic Supporter</h3>
+              <div class="tier-price">$5 <span>/ month on Patreon</span></div>
+              <p style="margin: 0 0 12px; font-size: 13px; color: var(--text-mist);">
+                For listeners backing weekly audio drama production who want earlier releases, clean listening, and select dossier previews.
+              </p>
+              <ul class="bullet-clean">
+                <li>Early audio access ahead of public Podbean drops</li>
+                <li>Ad-free episode audio files</li>
+                <li>Select candidate dossier previews &amp; production updates</li>
+              </ul>
+            </div>
+            <a href="#gating-architecture" class="btn btn-sm">See Tier Gating Details</a>
+          </article>
+
+          <article class="tier-card featured">
+            <div>
+              <span class="card-tag">Full Archive Tier</span>
+              <h3 style="margin: 4px 0 0; font-size: 19px; font-weight: 800;">VIP / Creator Tier</h3>
+              <div class="tier-price">$8–$10 <span>/ month on Patreon</span></div>
+              <p style="margin: 0 0 12px; font-size: 13px; color: var(--text-mist);">
+                Deep-dive access to the full 10-contestant casting/vetting files, companion concept album, and behind-the-scenes production artifacts.
+              </p>
+              <ul class="bullet-clean">
+                <li>Full 10-contestant dossiers (auditions, interviews &amp; 10-item loadouts)</li>
+                <li>10-track companion concept album &amp; Erochne studio extras</li>
+                <li>Scripts, actor packets &amp; camp/loadout field visuals</li>
+              </ul>
+            </div>
+            <a href="./isolation-10-contestants-dossiers.html" class="btn btn-dossier btn-sm">
+              Inspect Dossier File Layout
+            </a>
+          </article>
+        </div>
+
+        <div id="gating-architecture" class="gating-explainer">
+          <h4>How Patreon Tier Gating Protects Member-Only Assets vs. Public Web Pages</h4>
+          <p>
+            <strong>Why a public web page alone isn't a paywall:</strong> If an HTML page or dossier file is uploaded to a public host without access control, anyone with the URL can view it for free. Browser front-end code alone cannot securely verify active Patreon subscriptions.
+          </p>
+          <p>
+            <strong>How to keep tier-locked content protected:</strong> Publish member-exclusive audio episodes, full dossier breakdowns, scripts, actor packets, concept album tracks, and attachments inside <strong>tier-restricted Patreon posts</strong> so Patreon enforces active paid membership ($5 or $8–$10 tiers) automatically. Any external web page link only provides true tier-gated access if backed by authenticated Patreon membership verification rather than an unguarded public URL.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-ice); font-family: var(--font-mono);">H TRAIN PRODUCTIONS</strong>
+        <span> • Produced by Max Hansen • Powell, Wyoming • <em>Isolation</em> (Premieres Jan 15, 2027)</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#podcast-podbean">Podbean Feed</a>
+        <a href="#patreon-tiers">Patreon Tiers</a>
+        <a href="./isolation-10-contestants-dossiers.html">10-Contestant Dossiers (.html)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       10 CONTESTANTS DATA (EXACT ORDER 1 -> 10)
+       ===================================================================== */
+    const CONTESTANTS_ROSTER = [
+      {
+        num: "01",
+        name: "Ky Kekoa",
+        sector: "Sector 1",
+        archetype: "Ironman Triathlete • Hawaii",
+        trackTitle: "01 — Kona to Killik (Paceline in Cold Air)",
+        teaser: "High-output endurance athlete pacing long river stretches and fasted mental focus along Sector 1."
+      },
+      {
+        num: "02",
+        name: "Trevor Vaughn",
+        sector: "Sector 2",
+        archetype: "Triple-Crown Thru-Hiker • 0°F Sleet",
+        trackTitle: "02 — Zero-Degree Sleet on the Divide",
+        teaser: "Seasoned long-trail hiker bringing ultralight discipline and cold-sleet grit to Sector 2."
+      },
+      {
+        num: "03",
+        name: "Tim Jenkins",
+        sector: "Sector 3",
+        archetype: "Off-Grid Trapper • Michigan UP (40 Yrs)",
+        trackTitle: "03 — Forty Winters in the Deadfall",
+        teaser: "Four-decade sub-zero trapper whose quiet woods experience meets harsh early-season strain in Sector 3."
+      },
+      {
+        num: "04",
+        name: "John Tyler",
+        sector: "Sector 4",
+        archetype: "Blue Ridge Coach & Whitewater Guide",
+        trackTitle: "04 — Reading the Current & Bench",
+        teaser: "River guide and survival instructor reading water seams, game sign, and shifting corridor alliances in Sector 4."
+      },
+      {
+        num: "05",
+        name: "Joaquin Shaw",
+        sector: "Sector 5",
+        archetype: "Mountaineer, Athlete & Writer",
+        trackTitle: "05 — Shale Ledge & Three Names (Sammi, Maya, Leo)",
+        teaser: "Mountain athlete and writer anchored by his children as steep terrain tests Sector 5."
+      },
+      {
+        num: "06",
+        name: "Jim Douglas",
+        sector: "Sector 6",
+        archetype: "Ex-Navy Nuclear Mechanic • Kirwin / Meeteetse, WY",
+        trackTitle: "06 — Thermal Mass & Quiet Bearings",
+        teaser: "Off-grid Wyoming mechanical mind applying heavy woodcraft, boring tools, and calculated moves across the corridor."
+      },
+      {
+        num: "07",
+        name: "Maegan Cayde",
+        sector: "Sector 7",
+        archetype: "High-Output Athlete • 12x12 Silnylon & Bow",
+        trackTitle: "07 — Blue Silnylon by the Sharp Bend",
+        teaser: "Fast-moving athlete on a jagged Killik bend where speed, water risk, and thermal loss collide."
+      },
+      {
+        num: "08",
+        name: "Nicholas \"Nick\" Solomon",
+        sector: "Sector 8",
+        archetype: "Aggressive Survivalist • Heavy Axe & Meat Kit",
+        trackTitle: "08 — Black Smoke & Frozen Stumps",
+        teaser: "Volatile, heavy-hitting contestant in Sector 8 whose chaotic camp habits and aggression heighten danger."
+      },
+      {
+        num: "09",
+        name: "Colt Swanson",
+        sector: "Sector 9",
+        archetype: "Retired Sheriff's Deputy • Bardstown, KY",
+        trackTitle: "09 — Two Hundred Yards & Holding Line",
+        teaser: "Disciplined former deputy bringing measured nerves, trapping routines, and steady composure to Sector 9."
+      },
+      {
+        num: "10",
+        name: "Sayge Wilde",
+        sector: "Sector 10",
+        archetype: "Interior Bush Guide • Victoria, BC",
+        trackTitle: "10 — Interior Roots & Northern Horizon",
+        teaser: "Experienced interior guide combining foraging, fishing, and adaptable judgment in Sector 10."
+      }
+    ];
+
+    /* =====================================================================
+       RENDER 10-CONTESTANT PREVIEW STRIP & SPOTLIGHT DRAWER
+       ===================================================================== */
+    let selectedIndex = 0;
+
+    function renderRosterPreview() {
+      const stripEl = document.getElementById("roster-strip");
+      const spotlightEl = document.getElementById("roster-spotlight");
+      stripEl.innerHTML = "";
+
+      CONTESTANTS_ROSTER.forEach((c, idx) => {
+        const isSelected = idx === selectedIndex;
+        const card = document.createElement("div");
+        card.className = `contestant-card ${isSelected ? "is-selected" : ""}`;
+        card.setAttribute("role", "option");
+        card.setAttribute("aria-selected", isSelected ? "true" : "false");
+
+        card.innerHTML = `
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+              <span class="sector-pill">${c.sector}</span>
+              <span style="font-family: var(--font-mono); font-size: 10.5px; color: var(--text-lichen);">#${c.num}</span>
+            </div>
+            <h3 class="contestant-name">${c.name}</h3>
+            <p class="contestant-archetype">${c.archetype}</p>
+            <p class="contestant-teaser" style="margin-top: 8px;">${c.teaser}</p>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 10.5px; color: var(--accent-amber-bright);">
+            ${isSelected ? "● Selected in Spotlight" : "Click to Preview"}
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          selectedIndex = idx;
+          renderRosterPreview();
+        });
+
+        stripEl.appendChild(card);
+      });
+
+      const active = CONTESTANTS_ROSTER[selectedIndex];
+      spotlightEl.innerHTML = `
+        <div>
+          <span class="sector-pill">${active.num} // ${active.sector} — ${active.archetype}</span>
+          <h3 class="spotlight-title">${active.name}</h3>
+          <p class="spotlight-copy">${active.teaser}</p>
+          <p class="spotlight-copy" style="margin-top: 6px; font-family: var(--font-mono); font-size: 11.5px; color: #b7dcf2;">
+            Companion Album Pairing: ${active.trackTitle}
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0;">
+          <a href="./isolation-10-contestants-dossiers.html" class="btn btn-dossier btn-sm">
+            Open Full Dossier Desk
+          </a>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       RENDER 10-TRACK COMPANION ALBUM LIST
+       ===================================================================== */
+    function renderAlbumTracklist() {
+      const listEl = document.getElementById("album-tracklist");
+      listEl.innerHTML = "";
+
+      CONTESTANTS_ROSTER.forEach((c) => {
+        const row = document.createElement("div");
+        row.className = "track-row";
+        row.innerHTML = `
+          <span class="track-num">${c.num}</span>
+          <span>${c.trackTitle.replace(/^\d+\s+—\s+/, "")} <strong style="color: var(--text-ice);">(${c.name})</strong></span>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    /* =====================================================================
+       MOBILE NAVIGATION DRAWER
+       ===================================================================== */
+    const navToggle = document.getElementById("mobile-nav-toggle");
+    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    renderRosterPreview();
+    renderAlbumTracklist();
+  </script>
+</body>
+</html>
