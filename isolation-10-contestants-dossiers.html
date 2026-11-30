@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isolation — 10-Contestant Manila Folder Dossiers | H Train Productions</title>
+  <style>
+    :root {
+      --bg: #0c0f12;
+      --surface: #14191f;
+      --surface-2: #1b222b;
+      --folder: #241f17;
+      --folder-tab: #3a2e1c;
+      --border: #2c3643;
+      --text: #eef2f6;
+      --muted: #9aa7b6;
+      --accent: #e09f3e;
+      --accent-hover: #f0b354;
+      --accent-soft: rgba(224, 159, 62, 0.14);
+      --ice: #7cb4d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(124, 180, 212, 0.08), transparent 42%),
+        radial-gradient(circle at 15% 10%, rgba(224, 159, 62, 0.09), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 15, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111418;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #111418;
+    }
+
+    .page-head {
+      padding: 40px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ice);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      padding: 28px 0 64px;
+      align-items: start;
+    }
+
+    .folder-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .folder-tab-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--folder-tab);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .folder-tab-btn:hover,
+    .folder-tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    .folder-meta {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .folder-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .folder-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .dossier-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(224, 159, 62, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .field-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .field-card h3 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ice);
+      margin-bottom: 8px;
+    }
+
+    .field-card p {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">H Train Productions</a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="./index.html">&larr; Back to Hub</a>
+        <a class="btn btn-primary" href="./index.html#patreon">Patreon Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <div class="kicker">Isolation &bull; Season 1 (Killik River Corridor, Brooks Range, AK)</div>
+      <h1>10-Contestant Manila Folder Dossiers</h1>
+      <p class="lead">
+        Select any contestant folder on the left to review background notes, casting and interview records, clearance status, sector assignment, and 10-item survival loadout.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <aside class="folder-list" id="folderList" aria-label="Contestant Dossier Folders"></aside>
+
+      <article class="dossier-sheet" id="dossierSheet" aria-live="polite">
+        <div class="dossier-top">
+          <div>
+            <span class="badge" id="dSector">Sector 6 &bull; Cut-Bank &amp; Black Spruce Bench</span>
+            <h2 id="dName">Jim Douglas</h2>
+            <p class="lead" id="dOrigin">Meeteetse / Cody, Wyoming &bull; Former Navy Nuclear Mechanic &amp; Combat Engineer</p>
+          </div>
+        </div>
+
+        <div class="dossier-grid">
+          <div class="field-card">
+            <h3>Profile &amp; Background</h3>
+            <p id="dProfile"></p>
+          </div>
+          <div class="field-card">
+            <h3>Initial Application &amp; Casting</h3>
+            <p id="dCasting"></p>
+          </div>
+          <div class="field-card">
+            <h3>Audition &amp; Interview Log</h3>
+            <p id="dInterview"></p>
+          </div>
+          <div class="field-card">
+            <h3>Clearance &amp; Vetting</h3>
+            <p id="dClearance"></p>
+          </div>
+          <div class="field-card" style="grid-column: 1 / -1;">
+            <h3>Sector Assignment &amp; 10-Item Loadout</h3>
+            <p id="dLoadout"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const dossiers = [
+      {
+        sector: "Sector 1",
+        zone: "Northern River Corridor",
+        name: "Ky Kekoa",
+        origin: "Kona, Hawaii • Ironman Triathlete & Endurance Athlete",
+        profile: "Elite Ironman triathlete and endurance athlete from Kona, Hawaii, known for high daily calorie output, fasted mental discipline, and calm baseline heart rate.",
+        casting: "Brought a three-year-old finalist application pitch centered on extreme endurance, metabolic control, and coastal/mountain conditioning; on-camera check-ins highlight upbeat Hawaiian cadence, metabolic tracking, and focus on the $2M purse.",
+        interview: "Demonstrations emphasize long-distance pacing, steady composure under cold stress, and disciplined fasting blocks; phone interview confirms readiness to endure sub-zero sleet and long riverbed reconnaissance.",
+        clearance: "Cleared prior finalist medical and three-hour psychological screening, swim assessment, and pre-launch orientation; later pushed hard in field medical checks during Season 2 when external syndicate pressure mounts.",
+        loadout: "Cold-weather sleeping bag, 12x12 tarp with cordage, 2-quart pot with lid, fire starter, full-tang knife, hatchet, primitive bow with 9 arrows, fishing line with hooks, and trail mix rations."
+      },
+      {
+        sector: "Sector 2",
+        zone: "Upper/Mid Corridor",
+        name: "Trevor Vaughn",
+        origin: "Ultralight Long-Distance Thru-Hiker",
+        profile: "Ultralight long-distance thru-hiker with solo completions of major continental trails (including the Appalachian Trail, Pacific Crest Trail, and Continental Divide) in severe cold.",
+        casting: "Pitched high-mileage endurance, minimalist gear efficiency, and comfort hiking alone in zero-degree sleet; cast from the three-year-old finalist pool for his willingness to push deep into remote terrain.",
+        interview: "Audition clips and interview notes focus on rapid camp movement, lightweight kit management, and smoking/curing fish along the river; later field logs show heightened paranoia and defensiveness when confronted about the competition's true stakes.",
+        clearance: "Passed pre-production medical clearance, swim check, psychological evaluation, and orientation boot camp; lean baseline physique noted in medical reviews.",
+        loadout: "Cold-weather sleeping bag, 12x12 tarp with cordage, 2-quart pot with lid, fire starter, bushcraft/camp knife, camp saw, fishing line with hooks, snare wire, and trail mix rations."
+      },
+      {
+        sector: "Sector 3",
+        zone: "Killik Corridor",
+        name: "Tim Jenkins",
+        origin: "Michigan's Upper Peninsula • Off-Grid Trapper & Woodsman",
+        profile: "Fifty-year-old off-grid trapper and woodsman from Michigan's Upper Peninsula with decades of cold-weather trapping experience.",
+        casting: "Presented as a seasoned northern trapper and woodsman with deep familiarity with cold-weather living and snare lines; pulled from the three-year finalist vault as an early-season anchor.",
+        interview: "Early audition showcase highlights trapping and rugged woods habits, though hidden alcohol dependency/withdrawal risk becomes a critical vulnerability once dropped into sleet and rain without access to alcohol.",
+        clearance: "Completed initial vetting and orientation, but acute alcohol withdrawal (delirium tremens and severe tachycardia) triggers an emergency medical extraction on Day 3 in Sector 3.",
+        loadout: "Cold-weather sleeping bag, shelter/tarp allowance, 2-quart pot with lid, fire starter, edged tools (knife/axe/saw), trapping/snare gear, and rations."
+      },
+      {
+        sector: "Sector 4",
+        zone: "River Corridor",
+        name: "John Tyler",
+        origin: "Blue Ridge Backcountry • Survival Instructor & River Guide",
+        profile: "Blue Ridge survival instructor, hunter, and whitewater/backcountry guide experienced in rugged timber and big-game tracking.",
+        casting: "Highlighted guiding experience, river navigation, and big-game hunting skills; recruited from the prior finalist pool and eager to test his skills in northern terrain.",
+        interview: "Audition footage and interview notes emphasize practical field craft, reading game sign (including bear sign along benches), and cooperative survival alignment when Jim Douglas approaches Sector 4.",
+        clearance: "Cleared medical, swim, psychological, and boot camp vetting prior to insertion via river boat into Sector 4.",
+        loadout: "Cold-weather sleeping bag, 12x12 tarp with cordage, 2-quart pot with lid, fire starter, full-tang knife, hatchet, camp saw, primitive bow with 9 arrows, and snare wire."
+      },
+      {
+        sector: "Sector 5",
+        zone: "Bluff & River Corridor",
+        name: "Joaquin Shaw",
+        origin: "Mountaineer & Wilderness Athlete",
+        profile: "Seasoned mountaineer and wilderness athlete accustomed to steep rock, bluffs, and high-angle terrain.",
+        casting: "Brought mountaineering credentials and dramatic high-bluff camera framing into the finalist callback; dropped into Sector 5 via river transport.",
+        interview: "Audition and early field clips showcase elevated vantage points over the river valley, but unstable/fractured shale bluffs pose severe fall hazards during filming.",
+        clearance: "Passed pre-drop medical, swim, psychological, and boot camp screening; suffers a catastrophic fall from a shale bluff early in Season 1, triggering a Bio-Trace trauma alert.",
+        loadout: "Cold-weather sleeping bag, shelter/tarp allowance, 2-quart pot with lid, fire starter, edged/climbing/camp tools, and rations."
+      },
+      {
+        sector: "Sector 6",
+        zone: "Cut-Bank & Black Spruce Bench",
+        name: "Jim Douglas",
+        origin: "Meeteetse / Cody, Wyoming • Former Navy Nuclear Mechanic & Combat Engineer",
+        profile: "Former U.S. Navy nuclear mechanic and retired combat engineer living off-grid near Meeteetse/Cody, Wyoming, skilled in thermodynamics, woodcraft, and topographical navigation.",
+        casting: "Pulled from the three-year finalist archive with an unconventional, physics-driven survival pitch—skipping a standard tarp in favor of a subterranean radiant earth-bed/barabara and improvised tackle made from boot-lace nylon and a medallion.",
+        interview: "Audition and interview notes demonstrate methodical calorie/lipid conservation (boiling fish heads, offal, and eyes rather than relying on lean meat alone), split-spruce digging paddles, and calm tactical problem-solving.",
+        clearance: "Cleared pre-launch physical, swim, psychological, and orientation checks; once on the river, relies on subterranean thermal mass and eventually bypasses surveillance/telemetry systems when anomalies emerge.",
+        loadout: "Heavy -40F sleeping bag, 2-quart cast steel bush pot with lid, ferrocerium rod with striker, heavy felling axe, bow saw, 1-inch Scotch eye wood auger, two-hand draw knife, heavy full-tang carbon steel bushcraft knife, heavy-duty multi-tool, and 2-pound trail mix."
+      },
+      {
+        sector: "Sector 7",
+        zone: "Gravel Bench & Willow Stand",
+        name: "Maegan Cayde",
+        origin: "Age 31 • Fitness Coach & High-Output Athlete",
+        profile: "Thirty-one-year-old fitness coach and high-output athlete focused on active calorie burn, gill-netting along the river, and fast camp setup.",
+        casting: "Pitched high energy, athletic conditioning, and streamlined gear; dropped into Sector 7 on a gravel bench beside a willow stand along a sharp river bend.",
+        interview: "Early logs show enthusiastic day-one setups and high active calorie output; later events follow a fall into cold river water while freeing a snagged gill net and cutting down her silnylon tarp for emergency body insulation as temperatures drop.",
+        clearance: "Cleared pre-launch medical, swim, psychological, and boot camp requirements; her emergency beacon/hypothermia threshold becomes a central turning point in Season 1.",
+        loadout: "12x12 royal blue ripstop silnylon tarp with paracord, sleeping bag, 2-quart pot with lid, ferrocerium fire starter, survival knife, hatchet, camp saw, primitive bow with 9 arrows, cordage, and clean caloric macro rations (plus a laminated family photo as approved personal item)."
+      },
+      {
+        sector: "Sector 8",
+        zone: "Timberline, Willow & Scree Corridor",
+        name: "Nicholas “Nick” Solomon",
+        origin: "Heavyweight (~400 lb) Contender",
+        profile: "Heavyweight (~400 lb) contestant with high bulk/insulation and volatile, aggressive temperament.",
+        casting: "Selected from the finalist pool for sheer physical presence and combative confidence; claims territory aggressively from the initial callback and staging area.",
+        interview: "Interviews and field observation show erratic fire management, a loose brush lean-to with wind gaps, scattered raw meat scraps, and heightened paranoia/hostility toward perceived trespassers.",
+        clearance: "Passed pre-drop medical, swim, psychological, and boot camp screening, though escalating stress and isolation severely strain his judgment in Sector 8.",
+        loadout: "Cold-weather sleeping bag, 2-quart pot with lid, fire starter, heavy felling axe, survival knife, camp saw, paracord, primitive bow with 9 arrows, snare wire, and 2-pound meat rations."
+      },
+      {
+        sector: "Sector 9",
+        zone: "Upper River Corridor",
+        name: "Colt Swanson",
+        origin: "Bardstown, Kentucky • Retired Sheriff's Deputy",
+        profile: "Retired sheriff's deputy from Bardstown, Kentucky, experienced in tracking, marksmanship, and disciplined field routines despite a past hip injury.",
+        casting: "Brought law-enforcement tracking discipline, steady nerves, and bushcraft fundamentals to the callback; deployed into Sector 9.",
+        interview: "Audition and field notes highlight measured decision-making, snare/trapping craft, shelter insulation, and eventual tactical coordination with Jim Douglas and Sayge Wilde when survival priorities shift.",
+        clearance: "Cleared pre-launch medical (including hip history review), swim test, psychological evaluation, and orientation boot camp.",
+        loadout: "Cold-weather sleeping bag, 2-quart pot with lid, fire starter, heavy full-tang knife, hatchet, bow saw, paracord, primitive bow with 9 arrows, snare wire, and trail mix rations."
+      },
+      {
+        sector: "Sector 10",
+        zone: "Upper River & Divide Approach",
+        name: "Sayge Wilde",
+        origin: "Victoria, BC • Former Northern Bush Guide & Ultra-Endurance Athlete",
+        profile: "Former northern interior bush guide, tracker, and ultra-endurance athlete based on Vancouver Island (Victoria, BC).",
+        casting: "Pitched deep familiarity with northern bush terrain, guiding, foraging, and cold-weather resilience; inserted into Sector 10.",
+        interview: "Audition and field records show strong botanical/foraging knowledge (such as identifying roots and berries), bow and trapping competence, pragmatic skepticism, and key alliance/evasion roles in the upper corridor.",
+        clearance: "Cleared medical, swim, psychological, and boot camp screening prior to deployment into Sector 10.",
+        loadout: "Cold-weather sleeping bag, 12x12 tarp with cordage, 2-quart pot with lid, fire starter, bushcraft knife, camp saw, primitive bow with 9 arrows, fishing line with hooks, snare wire, and rations."
+      }
+    ];
+
+    const folderList = document.getElementById("folderList");
+    const dSector = document.getElementById("dSector");
+    const dName = document.getElementById("dName");
+    const dOrigin = document.getElementById("dOrigin");
+    const dProfile = document.getElementById("dProfile");
+    const dCasting = document.getElementById("dCasting");
+    const dInterview = document.getElementById("dInterview");
+    const dClearance = document.getElementById("dClearance");
+    const dLoadout = document.getElementById("dLoadout");
+
+    function renderDossier(item, activeBtn) {
+      document.querySelectorAll(".folder-tab-btn").forEach(btn => btn.classList.remove("active"));
+      if (activeBtn) activeBtn.classList.add("active");
+      dSector.textContent = `${item.sector} • ${item.zone}`;
+      dName.textContent = item.name;
+      dOrigin.textContent = item.origin;
+      dProfile.textContent = item.profile;
+      dCasting.textContent = item.casting;
+      dInterview.textContent = item.interview;
+      dClearance.textContent = item.clearance;
+      dLoadout.textContent = item.loadout;
+    }
+
+    dossiers.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "folder-tab-btn" + (index === 5 ? " active" : "");
+      btn.innerHTML = `
+        <div class="folder-meta">${item.sector}</div>
+        <div class="folder-name">${item.name}</div>
+        <div class="folder-sub">${item.zone}</div>
+      `;
+      btn.addEventListener("click", () => renderDossier(item, btn));
+      folderList.appendChild(btn);
+      if (index === 5) renderDossier(item, btn);
+    });
+  </script>
+</body>
+</html>
