@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ISOLATION — Brooks Range Tactical Map</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Baked Calibration Data (automatically populated when using Download Calibrated HTML) -->
+  <script id="baked-calibration">window.BAKED_CALIBRATION = {"BC1":[68.95987,-153.760185],"S01":[68.748831,-153.6026],"S02":[68.704362,-153.678818],"S03":[68.659054,-153.734436],"S04":[68.615031,-153.794861],"HAZ-SR":[68.581707,-153.842926],"S05":[68.571675,-153.831596],"S06":[68.530497,-153.920174],"S07":[68.487984,-154.015961],"S08":[68.427726,-154.053726],"S09":[68.363257,-154.057159],"S10":[68.302666,-154.057846]};</script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #06090e;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #map {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #06090e;
+    }
+
+    /* Subtle dark tactical vignette over satellite imagery */
+    .tactical-vignette {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(circle at center, transparent 58%, rgba(4, 8, 14, 0.58) 100%);
+    }
+
+    /* Custom tactical scrollbars */
+    .tac-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .tac-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .tac-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.35);
+      border-radius: 9999px;
+    }
+    .tac-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.65);
+    }
+
+    /* Custom Leaflet marker styling */
+    .tac-marker-wrap {
+      background: transparent;
+      border: none;
+    }
+
+    .tac-pin {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transform: translate(-50%, -50%);
+    }
+    .tac-pin:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      z-index: 9999 !important;
+    }
+
+    .tac-pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    /* Leaflet controls dark tactical restyle */
+    .leaflet-control-zoom {
+      border: 1px solid rgba(51, 65, 85, 0.85) !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+      margin-bottom: 54px !important;
+    }
+    .leaflet-control-zoom a {
+      background: rgba(10, 15, 26, 0.9) !important;
+      color: #cbd5e1 !important;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7) !important;
+      width: 32px !important;
+      height: 32px !important;
+      line-height: 32px !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background: rgba(30, 41, 59, 0.95) !important;
+      color: #38bdf8 !important;
+    }
+    .leaflet-control-attribution {
+      background: rgba(6, 10, 18, 0.75) !important;
+      color: #64748b !important;
+      font-size: 9px !important;
+      padding: 2px 6px !important;
+      border-top-left-radius: 6px;
+    }
+    .leaflet-control-attribution a {
+      color: #94a3b8 !important;
+    }
+
+    /* Glowing cyan river line class */
+    .river-glow {
+      filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.75));
+    }
+
+    /* Pulse animation for HUD status */
+    @keyframes hudPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .hud-pulse {
+      animation: hudPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.bottom-14{bottom:3.5rem}.bottom-2{bottom:0.5rem}.left-1\/2{left:50%}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-3{top:0.75rem}.top-4{top:1rem}.z-30{z-index:30}.z-50{z-index:50}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-0\.5{height:0.125rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-\[320px\]{width:320px}.w-\[360px\]{width:360px}.w-full{width:100%}.w-12{width:3rem}.min-w-0{min-width:0px}.max-w-\[calc\(100vw-24px\)\]{max-width:calc(100vw - 24px)}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-400\/60{border-color:rgb(251 191 36 / 0.6)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-400\/50{border-color:rgb(34 211 238 / 0.5)}.border-cyan-400\/70{border-color:rgb(34 211 238 / 0.7)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.border-emerald-400\/50{border-color:rgb(52 211 153 / 0.5)}.border-emerald-400\/60{border-color:rgb(52 211 153 / 0.6)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-slate-600\/70{border-color:rgb(71 85 105 / 0.7)}.border-slate-700\/70{border-color:rgb(51 65 85 / 0.7)}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-400\/20{background-color:rgb(34 211 238 / 0.2)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-rose-950\/50{background-color:rgb(76 5 25 / 0.5)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-slate-900\/75{background-color:rgb(15 23 42 / 0.75)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-slate-900\/65{background-color:rgb(15 23 42 / 0.65)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-0\.5{padding-top:0.125rem}.text-left{text-align:left}.font-mono{font-family:JetBrains Mono, monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.accent-amber-400{accent-color:#fbbf24}.accent-cyan-400{accent-color:#22d3ee}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-amber-500\/30:hover{background-color:rgb(245 158 11 / 0.3)}.hover\:bg-cyan-500\/30:hover{background-color:rgb(6 182 212 / 0.3)}.hover\:bg-emerald-500\/30:hover{background-color:rgb(16 185 129 / 0.3)}.hover\:bg-rose-900\/60:hover{background-color:rgb(136 19 55 / 0.6)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700\/90:hover{background-color:rgb(51 65 85 / 0.9)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/90:hover{background-color:rgb(30 41 59 / 0.9)}.hover\:text-cyan-300:hover{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}</style></head>
+<body class="bg-slate-950 text-slate-100 select-none">
+
+  <!-- Full-Viewport Leaflet Map -->
+  <div id="map" class=""></div>
+  <div class="tactical-vignette"></div>
+
+  <!-- Top-Left Sidebar Toggle (visible when sidebar collapsed) -->
+  <button id="btnOpenSidebar" onclick="toggleSidebar(true)" class="hidden fixed top-3 left-3 z-30 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-700/80 text-cyan-300 text-xs font-mono font-semibold shadow-2xl backdrop-blur-md transition" title="Open Tactical Command Panel">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+    <span>CMD PANEL</span>
+  </button>
+
+  <!-- Left Collapsible Tactical Sidebar -->
+  <aside id="sidebar" class="fixed top-3 left-3 bottom-14 z-30 w-[320px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl bg-slate-950/90 border border-slate-700/80 shadow-2xl backdrop-blur-xl transition-transform duration-200 overflow-hidden">
+    <!-- Header -->
+    <div class="px-4 py-3 border-b border-slate-800/90 flex items-center justify-between bg-slate-900/60">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 hud-pulse"></span>
+          <h1 class="text-xs font-mono font-bold tracking-widest text-cyan-300 uppercase">ISOLATION // S01</h1>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-0.5">Killik River Corridor • Brooks Range, AK</p>
+      </div>
+      <button onclick="toggleSidebar(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Collapse Sidebar">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Sidebar Content -->
+    <div class="flex-1 overflow-y-auto tac-scroll p-3 space-y-4">
+
+      <!-- Basemap Switcher -->
+      <section>
+        <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2 px-1">Basemap Imagery</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="base-satellite" onclick="setBasemap('satellite')" class="basemap-btn px-2 py-2 rounded-lg text-[10px] font-mono font-semibold border transition bg-cyan-500/20 border-cyan-400/70 text-cyan-200">
+            SATELLITE
+          </button>
+          <button id="base-topo" onclick="setBasemap('topo')" class="basemap-btn px-2 py-2 rounded-lg text-[10px] font-mono font-semibold border transition bg-slate-900/70 border-slate-700/70 text-slate-400 hover:text-slate-200">
+            TOPO
+          </button>
+          <button id="base-dark" onclick="setBasemap('dark')" class="basemap-btn px-2 py-2 rounded-lg text-[10px] font-mono font-semibold border transition bg-slate-900/70 border-slate-700/70 text-slate-400 hover:text-slate-200">
+            DARK
+          </button>
+        </div>
+      </section>
+
+      <!-- Tactical Layer Toggles -->
+      <section>
+        <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2 px-1">Tactical Overlays</div>
+        <div class="space-y-1.5 text-xs">
+          <label class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/70 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
+            <span class="flex items-center gap-2 text-slate-200">
+              <span class="w-2.5 h-0.5 bg-cyan-400 rounded"></span>
+              Killik River Centerline
+            </span>
+            <input type="checkbox" id="toggleRiver" checked="" onchange="toggleLayer('river', this.checked)" class="accent-cyan-400 w-3.5 h-3.5">
+          </label>
+          <label class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/70 border border-slate-800/80 cursor-pointer hover:border-slate-700 transition">
+            <span class="flex items-center gap-2 text-slate-200">
+              <span class="w-2.5 h-2.5 border border-cyan-400 bg-cyan-400/20 rounded-sm"></span>
+              2-Sq-Mi Sector Geofences
+            </span>
+            <input type="checkbox" id="toggleGeofences" checked="" onchange="toggleLayer('geofences', this.checked)" class="accent-cyan-400 w-3.5 h-3.5">
+          </label>
+        </div>
+      </section>
+
+      <!-- River Pin Calibration -->
+      <section class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800/90 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-300 font-semibold">Calibration Tools</span>
+          <span id="dragBadge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">LOCKED</span>
+        </div>
+
+        <label class="flex items-center justify-between px-2 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 cursor-pointer text-xs">
+          <span class="text-slate-300">Draggable Calibration Mode</span>
+          <input type="checkbox" id="toggleDragPins" onchange="setDragMode(this.checked)" class="accent-amber-400 w-3.5 h-3.5">
+        </label>
+
+        <div class="grid grid-cols-1 gap-1.5 pt-0.5">
+          <button id="btnAutoSnap" onclick="autoSnapToRiver(true)" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-mono font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M2 12h4m12 0h4m-10-4a4 4 0 100 8 4 4 0 000-8z"></path>
+            </svg>
+            <span>Auto-Snap All to River</span>
+          </button>
+
+          <button onclick="downloadCalibratedHTML()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 text-xs font-mono font-semibold transition" title="Downloads a standalone HTML file with your current pin positions permanently baked in">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+            </svg>
+            <span>Download Calibrated HTML</span>
+          </button>
+
+          <button onclick="exportKML()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/70 text-slate-200 text-xs font-mono font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+            </svg>
+            <span>Export Updated KML</span>
+          </button>
+
+          <button onclick="resetCanonDefaults()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 text-rose-200 text-xs font-mono font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>Reset Defaults</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick Sector Jump List -->
+      <section>
+        <div class="flex items-center justify-between px-1 mb-2">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Corridor Sectors (N → S)</span>
+          <button onclick="fitCorridor()" class="text-[10px] font-mono text-cyan-400 hover:text-cyan-300">FIT ALL</button>
+        </div>
+        <div id="sectorList" class="space-y-1"><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#fbbf24;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">BC-01</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Kalluk Creek Mill</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S01</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Ky Kekoa</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S02</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Trevor Vaughn</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S03</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Tim Jenkins</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S04</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">John Tyler</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#fbbf24;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">RAPIDS</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Sunday Rapids</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S05</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Joaquin Shaw</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S06</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Jim Douglas</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S07</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Maegan Cayde</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S08</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Nicholas "Nick" Solomon</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S09</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Colt Swanson</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button><button class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#22d3ee;"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">S10</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">Sayge Wilde</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button></div>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- Right Floating Contestant Bio / Landmark Lore Card -->
+  <aside id="dossierCard" class="fixed top-3 right-3 bottom-14 z-30 w-[360px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl bg-slate-950/92 border border-slate-700/80 shadow-2xl backdrop-blur-xl overflow-hidden hidden">
+    <div class="px-4 py-3 border-b border-slate-800/90 flex items-start justify-between bg-slate-900/70">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="dosCode" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">BC-01</span>
+          <span id="dosStatus" class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase bg-cyan-500/20 text-cyan-200 border border-cyan-500/40" style="background: rgba(69, 26, 3, 0.94); border-color: rgb(251, 191, 36); color: rgb(253, 230, 138);">STAGING HUB</span>
+        </div>
+        <h2 id="dosName" class="text-base font-bold text-white mt-1.5 leading-tight">Base Camp 1 — Kalluk Creek Mill</h2>
+        <p id="dosMeta" class="text-xs text-slate-400 mt-0.5">Lower Killik Corridor • North of Sector 01 • 68.9599°N, 153.7602°W</p>
+      </div>
+      <button onclick="closeDossier()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Close Panel">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="dosBody" class="flex-1 overflow-y-auto tac-scroll p-4 space-y-3.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Staging Overview</div>
+            <p class="text-slate-300 leading-relaxed">Historic northern staging site serving as the primary logistics hub, helipad, and weather/communications station for the Killik River corridor.</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Facility Capabilities</div>
+            <ul class="space-y-1.5 text-slate-300">
+              
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-0.5">▸</span>
+                  <span>Charter aviation staging &amp; helipad</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-0.5">▸</span>
+                  <span>Satellite weather &amp; VHF communications relay</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-0.5">▸</span>
+                  <span>Medical &amp; field logistics support base</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-0.5">▸</span>
+                  <span>Northernmost river access point</span>
+                </li>
+            </ul>
+          </div>
+        </div>
+  </aside>
+
+  <!-- Non-blocking Tactical Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900/95 border border-cyan-500/50 text-cyan-200 text-xs font-mono shadow-2xl transition-opacity duration-200 opacity-0"></div>
+
+  <!-- Bottom Tactical HUD Bar -->
+  <footer class="fixed bottom-2 left-3 right-3 z-30 h-10 px-3 rounded-xl bg-slate-950/90 border border-slate-700/80 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-2 text-[11px] font-mono overflow-x-auto">
+    <div class="flex items-center gap-2 whitespace-nowrap">
+      <!-- Pulsing River Lock Pill -->
+      <div id="riverStatusPill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-semibold">
+        <span id="riverStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 hud-pulse"></span>
+        <span id="riverStatusText">RIVER LOCKED (CANON)</span>
+      </div>
+
+      <!-- Quick Verify Button: Zoom to S04 / Sunday Rapids / S05 -->
+      <button onclick="zoomToRapidsSector5()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 font-semibold transition" title="Zoom to Sunday Rapids on Sector 05's northern border">
+        <span>ZOOM: S04 / SUNDAY RAPIDS / S05</span>
+      </button>
+
+      <!-- Full Corridor Zoom -->
+      <button onclick="fitCorridor()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-slate-200 font-semibold transition" title="Fit entire Killik River corridor">
+        <span>ZOOM: FULL CORRIDOR</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 whitespace-nowrap text-slate-300">
+      <span class="text-slate-500">CURSOR:</span>
+      <span id="hudCoords" class="text-cyan-300">68.3344°N, 155.3522°W</span>
+    </div>
+  </footer>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    // =========================================================================
+    // ISOLATION — BROOKS RANGE TACTICAL MAP (SPOILER-FREE LAUNCH EDITION)
+    // =========================================================================
+
+    const STORAGE_KEY = 'isolation_tactical_map_v5';
+
+    // Accurate Built-In USGS Killik River Centerline (North -> South)
+    const USGS_KILLIK_RIVER = [
+      [69.0072, -153.9097], // Colville Confluence (north)
+      [68.9350, -153.9180], // Lower Killik / Base Camp 1 area
+      [68.8600, -153.9050],
+      [68.7850, -153.8920],
+      [68.7150, -153.8880],
+      [68.6450, -153.8860],
+      [68.5833, -153.8833], // Sunday Rapids (exact real GPS: 68°35'N, 153°53'W)
+      [68.5250, -153.8950], // Mid Killik (south of Sunday Rapids)
+      [68.4600, -153.9200],
+      [68.3950, -153.9550],
+      [68.3300, -153.9950],
+      [68.2650, -154.0450],
+      [68.2000, -154.1050],
+      [68.1425, -154.1628], // Easter Creek Confluence
+      [68.0600, -154.2450], // Upper Killik
+      [67.9800, -154.3400]
+    ];
+
+    const SUNDAY_RAPIDS_ANCHOR = [68.5833, -153.8833];
+    const HALF_SECTOR_MILES = 0.70710678; // sqrt(2)/2 => 1.4142 mi square = 2.0 sq mi
+    const HALF_SECTOR_DEG_LAT = 0.01025;  // 0.707 miles / 69.0 miles per degree lat
+    const SECTOR_SPACING_MILES = 4.9;     // ~4.9 mi center-to-center
+
+    const OVERPASS_MIRRORS = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter'
+    ];
+
+    // Active river polyline (starts immediately with USGS canon, upgrades to OSM live)
+    let activeRiverCoords = USGS_KILLIK_RIVER.map(pt => [pt[0], pt[1]]);
+    let riverSourceMode = 'CANON'; // 'CANON' | 'OSM LIVE'
+    let computedRiverPositions = {};
+
+    // 100% Spoiler-Free Canonical Locations (North -> South along the Killik River)
+    const LOCATIONS = [
+      {
+        id: 'BC1',
+        code: 'BC-01',
+        name: 'Base Camp 1 — Kalluk Creek Mill',
+        type: 'basecamp',
+        status: 'STAGING HUB',
+        statusTone: 'amber',
+        riverBound: true,
+        hasGeofence: false,
+        meta: 'Lower Killik Corridor • North of Sector 01',
+        background: 'Historic northern staging site serving as the primary logistics hub, helipad, and weather/communications station for the Killik River corridor.',
+        specs: [
+          'Charter aviation staging & helipad',
+          'Satellite weather & VHF communications relay',
+          'Medical & field logistics support base',
+          'Northernmost river access point'
+        ]
+      },
+      {
+        id: 'S01',
+        code: 'S01',
+        name: 'Ky Kekoa',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 33 • Kailua-Kona, HI',
+        background: 'Elite Ironman triathlete and Spartan racer.',
+        mindset: 'Endurance-athlete discipline, pacing under fatigue, and relentless mental grit.',
+        specialty: 'High-output physical stamina, bushcraft knife & hatchet work, and gill-net fishing.',
+        personalItem: 'St. Francis of Assisi medallion',
+        loadout: [
+          '-20°F sleeping bag',
+          '2-qt pot with lid',
+          'Ferrocerium rod & striker',
+          'Full-tang bushcraft knife',
+          'Small forest hatchet',
+          '12×12 silnylon tarp',
+          '550 paracord (80m)',
+          'High-test fishing line + 35 hooks',
+          'Small-gauge gill net',
+          '2 lbs dried legumes / lentils'
+        ]
+      },
+      {
+        id: 'S02',
+        code: 'S02',
+        name: 'Trevor Vaughn',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 31 • Monson, ME',
+        background: 'Bartender and Triple Crown thru-hiker (AT, PCT, CDT).',
+        mindset: 'Long-trail resilience, ultralight efficiency, and steady daily pacing.',
+        specialty: 'Subzero sleep systems (-30°F bag + bivvy), tarp shelter rigging, and angling.',
+        personalItem: 'Photo of Big Cypress National Preserve',
+        loadout: [
+          '-30°F sleeping bag',
+          'Bivvy bag',
+          '2-qt pot with lid',
+          'Ferrocerium rod & striker',
+          'Full-tang belt knife',
+          'Folding camp saw',
+          '12×12 silnylon tarp',
+          '550 paracord (80m)',
+          'High-test fishing line + 35 hooks',
+          '2 lbs pemmican'
+        ]
+      },
+      {
+        id: 'S03',
+        code: 'S03',
+        name: 'Tim Jenkins',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 52 • Marquette, MI',
+        background: 'Off-grid homesteader and boreal trapper from Michigan’s Upper Peninsula.',
+        mindset: 'Patient self-reliance, steady focus, and personal accountability.',
+        specialty: 'Boreal trapping and snare craft, edged-tool woodcraft, and cold-weather living.',
+        personalItem: '1-year sober chip',
+        loadout: [
+          'Cold-weather sleeping bag',
+          '12×12 tarp',
+          '2-qt pot with lid',
+          'Ferrocerium rod',
+          'Full-tang knife',
+          'Camp axe',
+          'Folding saw',
+          '2 lbs trapping / snare wire',
+          '550 paracord',
+          '2 lbs rations'
+        ]
+      },
+      {
+        id: 'S04',
+        code: 'S04',
+        name: 'John Tyler',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 57 • Asheville, NC',
+        background: 'Wilderness survival instructor and whitewater kayak guide from the Blue Ridge Mountains.',
+        mindset: 'Calm instructional composure, family-driven purpose, and methodical fieldcraft.',
+        specialty: 'Primitive longbow hunting, trapping wire sets, and heavy camp axe work.',
+        personalItem: 'Ultrasound photo of baby granddaughter',
+        loadout: [
+          '-30°F sleeping bag',
+          '2-qt pot',
+          'Ferrocerium rod',
+          'Heavy camp axe',
+          'Full-tang belt knife',
+          '12×12 tarp',
+          '550 paracord (80m)',
+          '2 lbs trapping wire',
+          'Primitive longbow + 9 broadhead arrows',
+          '2 lbs pemmican'
+        ]
+      },
+      {
+        id: 'HAZ-SR',
+        code: 'S05 NORTH BORDER / SUNDAY RAPIDS',
+        shortCode: 'RAPIDS',
+        name: 'Sunday Rapids',
+        type: 'landmark',
+        status: 'CLASS III RAPIDS • LANDMARK',
+        statusTone: 'amber',
+        riverBound: true,
+        hasGeofence: false,
+        meta: '68°35′N, 153°53′W • Flush on Sector 05 Northern Border',
+        originStory: 'Early 1900s prospectors and stampeders traveling between the Killik River gold diggings and Kalluk Creek Mill found poling upstream through this churning Class III boulder garden so physically brutal that boatmen refused to run it during the week. Crews traditionally made camp on the southern gravel spit to rest on the Sabbath and wait for calmer eddies before attempting the crossing—declaring that "only God or a Sunday miracle gets a boat through the chute intact."',
+        specs: [
+          'Class III boulder canyon & bedrock pinch',
+          '6–8 knot surging alpine current velocity',
+          '32°F–33°F snowmelt water by mid-September',
+          'Marks the northern boundary of Sector 05'
+        ]
+      },
+      {
+        id: 'S05',
+        code: 'S05',
+        name: 'Joaquin Shaw',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 26 • Albuquerque, NM',
+        background: 'Sandia Peak Tramway worker, mountaineer, and author deeply devoted to his three children (Sammi, Maya, and Leo).',
+        mindset: 'High-altitude adaptability, observant storytelling, and family-anchored resolve.',
+        specialty: 'Technical climbing, exposed-ridge camp craft, and cold-weather mountaineering.',
+        personalItem: 'Photo of family',
+        loadout: [
+          'Cold-weather sleeping bag',
+          '12×12 tarp',
+          '2-qt pot with lid',
+          'Ferrocerium rod',
+          'Bushcraft knife',
+          'Folding saw',
+          '550 paracord',
+          'Fishing line + hooks',
+          'Climbing cordage / camp tools',
+          '2 lbs rations'
+        ]
+      },
+      {
+        id: 'S06',
+        code: 'S06',
+        name: 'Jim Douglas',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 49 • Kirwin, WY',
+        background: 'Former U.S. Navy nuclear machinist mate (MMN) living off-grid in Wyoming.',
+        mindset: 'Zero-margin mechanical discipline, deep-cold readiness, and steady routine.',
+        specialty: 'Heavy timbercraft (auger, draw knife, felling axe) and -40°F shelter craft.',
+        personalItem: 'St. Brendan the Navigator medallion',
+        loadout: [
+          'Heavy -40°F sleeping bag',
+          '2-qt cast steel bush pot',
+          'Ferrocerium rod',
+          'Heavy felling axe',
+          'Bow saw',
+          '1-inch Scotch eye wood auger',
+          'Two-hand draw knife',
+          'Heavy full-tang knife',
+          'Heavy-duty multi-tool',
+          '2 lbs trail mix (GORP)'
+        ]
+      },
+      {
+        id: 'S07',
+        code: 'S07',
+        name: 'Maegan Cayde',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 32 • Aspen, CO',
+        background: 'HIIT and CrossFit trainer.',
+        mindset: 'High-intensity resilience, structured daily effort, and devotion to her wife Chloe.',
+        specialty: 'High-output wood processing, gill-netting, and compact camp efficiency.',
+        personalItem: 'Laminated photo of wife Chloe',
+        loadout: [
+          'Full-tang survival knife',
+          'Small forest hatchet',
+          '2-qt pot',
+          'Ferrocerium rod',
+          '-20°F sleeping bag',
+          '12×12 tarp',
+          'Small-gauge gill net',
+          '550 paracord (80m)',
+          'Folding camp saw',
+          '2 lbs pemmican'
+        ]
+      },
+      {
+        id: 'S08',
+        code: 'S08',
+        name: 'Nicholas "Nick" Solomon',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 47 • San Diego, CA',
+        background: 'Warehouse laborer, forklift driver, and passionate self-taught woodsman.',
+        mindset: 'Blue-collar work ethic, quiet determination, and grounded family focus.',
+        specialty: 'Primitive recurve bow hunting, shoreline angling, and camp axe craft.',
+        personalItem: 'Wedding ring',
+        loadout: [
+          '-20°F sleeping bag',
+          '2-qt pot',
+          'Ferrocerium rod',
+          'Camp axe',
+          'High-test fishing line + 35 hooks',
+          '12×12 tarp',
+          '550 paracord (80m)',
+          'Heavy hunting knife',
+          'Primitive recurve bow + 9 arrows',
+          '2 lbs beef jerky'
+        ]
+      },
+      {
+        id: 'S09',
+        code: 'S09',
+        name: 'Colt Swanson',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 61 • Bardstown, KY',
+        background: 'Retired sheriff’s deputy and U.S. Army veteran.',
+        mindset: 'Veteran composure, situational awareness, and family-driven resolve.',
+        specialty: 'Primitive recurve bow hunting, wire trapping, and subzero camp discipline.',
+        personalItem: 'Photo of wife and daughter',
+        loadout: [
+          'Primitive recurve bow + 9 broadhead arrows',
+          'Full-tang hunting knife',
+          'Small forest hatchet',
+          '-30°F sleeping bag',
+          '2 lbs trapping wire',
+          'Ferrocerium rod',
+          '2-qt pot',
+          '12×12 tarp',
+          '550 paracord (80m)',
+          '2 lbs pemmican'
+        ]
+      },
+      {
+        id: 'S10',
+        code: 'S10',
+        name: 'Sayge Wilde',
+        type: 'sector',
+        status: 'SECTOR ASSIGNED • 2 SQ MI',
+        statusTone: 'cyan',
+        riverBound: true,
+        hasGeofence: true,
+        meta: 'Age 27 • Victoria, BC',
+        background: 'Waitress, rickshaw tour guide, and former interior bush guide.',
+        mindset: 'Adaptable grit, wilderness fluency, and strong family roots.',
+        specialty: 'Botanical foraging, snare and fishing craft, and bushcraft shelter work.',
+        personalItem: 'Dad’s wedding ring necklace',
+        loadout: [
+          'Cold-weather sleeping bag',
+          '12×12 tarp',
+          '2-qt pot',
+          'Ferrocerium rod',
+          'Bushcraft knife',
+          'Camp saw',
+          'Small-gauge gill net',
+          'High-test fishing line + hooks',
+          'Insulated sleeping pad',
+          '2 lbs rations'
+        ]
+      }
+    ];
+
+    // Global state
+    let map;
+    let basemaps = {};
+    let activeBasemapKey = 'satellite';
+    let layerGroups = {};
+    let riverPolyline = null;
+    let s05NorthBorderLine = null;
+    let markersById = {};
+    let geofencesById = {};
+    let savedPositions = {};
+    let isDragUnlocked = false;
+    let toastTimer = null;
+
+    // =========================================================================
+    // GEOMETRY & RIVER-MILE MATH HELPERS
+    // =========================================================================
+
+    function haversineMiles(p1, p2) {
+      const R = 3958.8;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(p2[0] - p1[0]);
+      const dLng = toRad(p2[1] - p1[1]);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(p1[0])) * Math.cos(toRad(p2[0])) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function computePolylineMetrics(coords) {
+      const cum = [0];
+      let total = 0;
+      for (let i = 1; i < coords.length; i++) {
+        total += haversineMiles(coords[i - 1], coords[i]);
+        cum.push(total);
+      }
+      return { cum, total };
+    }
+
+    function pointAtRiverMile(coords, targetMiles) {
+      if (!coords || coords.length === 0) return [68.5833, -153.8833];
+      const { cum, total } = computePolylineMetrics(coords);
+      const clamped = Math.max(0, Math.min(total, targetMiles));
+
+      for (let i = 1; i < cum.length; i++) {
+        if (cum[i] >= clamped) {
+          const segLen = cum[i] - cum[i - 1] || 1e-9;
+          const t = (clamped - cum[i - 1]) / segLen;
+          const lat = coords[i - 1][0] + t * (coords[i][0] - coords[i - 1][0]);
+          const lng = coords[i - 1][1] + t * (coords[i][1] - coords[i - 1][1]);
+          return [lat, lng];
+        }
+      }
+      return [coords[coords.length - 1][0], coords[coords.length - 1][1]];
+    }
+
+    function projectPointOntoPolyline(coords, target) {
+      const { cum } = computePolylineMetrics(coords);
+      let bestDist = Infinity;
+      let bestMiles = 0;
+      let bestPt = coords[0];
+
+      for (let i = 0; i < coords.length - 1; i++) {
+        const a = coords[i];
+        const b = coords[i + 1];
+        const segLen = cum[i + 1] - cum[i];
+        const dx = b[0] - a[0];
+        const dy = b[1] - a[1];
+        const denom = dx * dx + dy * dy;
+        let t = denom > 0 ? ((target[0] - a[0]) * dx + (target[1] - a[1]) * dy) / denom : 0;
+        t = Math.max(0, Math.min(1, t));
+        const proj = [a[0] + t * dx, a[1] + t * dy];
+        const d = haversineMiles(proj, target);
+        if (d < bestDist) {
+          bestDist = d;
+          bestMiles = cum[i] + t * segLen;
+          bestPt = proj;
+        }
+      }
+      return { miles: bestMiles, point: bestPt };
+    }
+
+    // Compute river-mile positions along the active river polyline:
+    // - Sunday Rapids anchored at closest river point to [68.5833, -153.8833]
+    // - S05 center placed 0.707 miles south so its northern border sits flush on Sunday Rapids
+    // - S06..S10 spaced 4.9 mi center-to-center south of S05
+    // - S04..S01 spaced 4.9 mi center-to-center north of Sunday Rapids
+    // - Base Camp 1 placed ~8 mi north of S01
+    function computeRiverPositions(coords) {
+      const { total } = computePolylineMetrics(coords);
+      const clamp = m => Math.max(0.2, Math.min(total - 0.2, m));
+
+      const rapidsProj = projectPointOntoPolyline(coords, SUNDAY_RAPIDS_ANCHOR);
+      const dRapids = rapidsProj.miles;
+      const rapidsPt = rapidsProj.point;
+
+      const d_S05 = clamp(dRapids + HALF_SECTOR_MILES);
+      const d_S06 = clamp(d_S05 + SECTOR_SPACING_MILES * 1);
+      const d_S07 = clamp(d_S05 + SECTOR_SPACING_MILES * 2);
+      const d_S08 = clamp(d_S05 + SECTOR_SPACING_MILES * 3);
+      const d_S09 = clamp(d_S05 + SECTOR_SPACING_MILES * 4);
+      const d_S10 = clamp(d_S05 + SECTOR_SPACING_MILES * 5);
+
+      const d_S04 = clamp(dRapids - (3.5 + HALF_SECTOR_MILES));
+      const d_S03 = clamp(d_S04 - SECTOR_SPACING_MILES * 1);
+      const d_S02 = clamp(d_S04 - SECTOR_SPACING_MILES * 2);
+      const d_S01 = clamp(d_S04 - SECTOR_SPACING_MILES * 3);
+
+      const d_BC1 = clamp(Math.max(1.0, d_S01 - 8.0));
+
+      return {
+        BC1: pointAtRiverMile(coords, d_BC1),
+        S01: pointAtRiverMile(coords, d_S01),
+        S02: pointAtRiverMile(coords, d_S02),
+        S03: pointAtRiverMile(coords, d_S03),
+        S04: pointAtRiverMile(coords, d_S04),
+        'HAZ-SR': rapidsPt,
+        S05: pointAtRiverMile(coords, d_S05),
+        S06: pointAtRiverMile(coords, d_S06),
+        S07: pointAtRiverMile(coords, d_S07),
+        S08: pointAtRiverMile(coords, d_S08),
+        S09: pointAtRiverMile(coords, d_S09),
+        S10: pointAtRiverMile(coords, d_S10)
+      };
+    }
+
+    // 2-square-mile geofence (1.414 mi x 1.414 mi)
+    function getTwoSqMiBounds(lat, lng, lockNorthLat) {
+      const dLat = HALF_SECTOR_DEG_LAT;
+      const dLng = HALF_SECTOR_DEG_LAT / Math.cos((lat * Math.PI) / 180);
+
+      let north = lat + dLat;
+      let south = lat - dLat;
+
+      if (typeof lockNorthLat === 'number') {
+        north = lockNorthLat;
+        south = lockNorthLat - 2 * dLat;
+      }
+
+      return [
+        [north, lng - dLng],
+        [north, lng + dLng],
+        [south, lng + dLng],
+        [south, lng - dLng]
+      ];
+    }
+
+    function toneToColors(tone) {
+      if (tone === 'amber') {
+        return { bg: 'rgba(69, 26, 3, 0.94)', border: '#fbbf24', dot: '#fbbf24', text: '#fde68a', fill: '#f59e0b' };
+      }
+      return { bg: 'rgba(8, 51, 68, 0.92)', border: '#22d3ee', dot: '#22d3ee', text: '#a5f3fc', fill: '#06b6d4' };
+    }
+
+    // =========================================================================
+    // STORAGE & BAKED CALIBRATION HELPERS
+    // =========================================================================
+
+    function loadSavedPositions() {
+      // Priority 1: localStorage in current browser
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage read failed:', e);
+      }
+
+      // Priority 2: Permanently baked calibration inside downloaded HTML
+      if (window.BAKED_CALIBRATION && typeof window.BAKED_CALIBRATION === 'object') {
+        return JSON.parse(JSON.stringify(window.BAKED_CALIBRATION));
+      }
+
+      return {};
+    }
+
+    function persistPositions() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPositions));
+      } catch (e) {
+        console.warn('localStorage write failed:', e);
+      }
+    }
+
+    function getLocationCoords(loc) {
+      if (savedPositions[loc.id] && Array.isArray(savedPositions[loc.id])) {
+        return savedPositions[loc.id];
+      }
+      if (loc.riverBound && computedRiverPositions[loc.id]) {
+        return computedRiverPositions[loc.id];
+      }
+      return [68.5833, -153.8833];
+    }
+
+    // =========================================================================
+    // MAP INITIALIZATION & RENDERING
+    // =========================================================================
+
+    function initMap() {
+      try {
+        savedPositions = loadSavedPositions();
+        computedRiverPositions = computeRiverPositions(activeRiverCoords);
+
+        map = L.map('map', {
+          center: [68.5833, -153.8833],
+          zoom: 10,
+          zoomControl: false,
+          preferCanvas: true
+        });
+
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        // Basemaps: Esri World Imagery (default), OpenTopoMap, CartoDB Dark Matter
+        basemaps = {
+          satellite: L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            { attribution: 'Esri World Imagery', maxZoom: 17 }
+          ),
+          topo: L.tileLayer(
+            'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+            { attribution: '© OpenTopoMap (CC-BY-SA)', maxZoom: 16 }
+          ),
+          dark: L.tileLayer(
+            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+            { attribution: '© OpenStreetMap • © CARTO', maxZoom: 18 }
+          )
+        };
+
+        basemaps.satellite.addTo(map);
+
+        // Tactical Layer Groups
+        layerGroups = {
+          river: L.layerGroup().addTo(map),
+          geofences: L.layerGroup().addTo(map),
+          markers: L.layerGroup().addTo(map)
+        };
+
+        renderAllLayers();
+        buildSidebarList();
+        fitCorridor();
+
+        // Live cursor coordinates HUD
+        map.on('mousemove', e => {
+          const lat = Math.abs(e.latlng.lat).toFixed(4) + (e.latlng.lat >= 0 ? '°N' : '°S');
+          const lng = Math.abs(e.latlng.lng).toFixed(4) + (e.latlng.lng >= 0 ? '°E' : '°W');
+          document.getElementById('hudCoords').textContent = `${lat}, ${lng}`;
+        });
+
+        // Non-blocking background OpenStreetMap Overpass river geometry upgrade (8s timeout)
+        fetchLiveOsmRiver(false);
+      } catch (err) {
+        console.error('Map initialization failed:', err);
+        showToast('Map fallback active — see console');
+      }
+    }
+
+    function renderAllLayers() {
+      computedRiverPositions = computeRiverPositions(activeRiverCoords);
+
+      // 1. River Centerline
+      layerGroups.river.clearLayers();
+      riverPolyline = L.polyline(activeRiverCoords, {
+        color: '#22d3ee',
+        weight: 3,
+        opacity: 0.9,
+        dashArray: '8 6',
+        className: 'river-glow'
+      }).addTo(layerGroups.river);
+
+      // 2. Markers & 2-Sq-Mi Geofences
+      layerGroups.markers.clearLayers();
+      layerGroups.geofences.clearLayers();
+      markersById = {};
+      geofencesById = {};
+      s05NorthBorderLine = null;
+
+      const rapidsCoords = getLocationCoords(LOCATIONS.find(l => l.id === 'HAZ-SR'));
+
+      LOCATIONS.forEach(loc => {
+        const coords = getLocationCoords(loc);
+        const colors = toneToColors(loc.statusTone);
+
+        // Uniform 2-sq-mi geofence polygon for S01–S10
+        if (loc.hasGeofence) {
+          const lockNorth = loc.id === 'S05' && !savedPositions['S05'] ? rapidsCoords[0] : undefined;
+          const bounds = getTwoSqMiBounds(coords[0], coords[1], lockNorth);
+
+          const poly = L.polygon(bounds, {
+            color: colors.border,
+            weight: 1.8,
+            opacity: 0.9,
+            fillColor: colors.fill,
+            fillOpacity: 0.16
+          }).addTo(layerGroups.geofences);
+
+          poly.on('click', () => openDossier(loc.id));
+          geofencesById[loc.id] = poly;
+
+          // Highlighted northern border line on Sector 05 at Sunday Rapids
+          if (loc.id === 'S05') {
+            s05NorthBorderLine = L.polyline([bounds[0], bounds[1]], {
+              color: '#fbbf24',
+              weight: 3.5,
+              opacity: 0.95
+            }).addTo(layerGroups.geofences);
+          }
+        }
+
+        // Custom tactical pin
+        const icon = L.divIcon({
+          className: 'tac-marker-wrap',
+          html: `
+            <div class="tac-pin" style="background:${colors.bg}; border-color:${colors.border}; color:${colors.text};">
+              <span class="tac-pin-dot" style="background:${colors.dot};"></span>
+              <span>${loc.code}</span>
+            </div>
+          `,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        });
+
+        const marker = L.marker(coords, {
+          icon,
+          draggable: isDragUnlocked
+        }).addTo(layerGroups.markers);
+
+        marker.on('click', () => openDossier(loc.id));
+
+        marker.on('drag', e => {
+          const pos = e.target.getLatLng();
+          if (geofencesById[loc.id]) {
+            const newBounds = getTwoSqMiBounds(pos.lat, pos.lng);
+            geofencesById[loc.id].setLatLngs(newBounds);
+            if (loc.id === 'S05' && s05NorthBorderLine) {
+              s05NorthBorderLine.setLatLngs([newBounds[0], newBounds[1]]);
+            }
+          }
+        });
+
+        marker.on('dragend', e => {
+          const pos = e.target.getLatLng();
+          savedPositions[loc.id] = [pos.lat, pos.lng];
+          persistPositions();
+          showToast(`${loc.shortCode || loc.code} calibrated & saved`);
+        });
+
+        markersById[loc.id] = marker;
+      });
+    }
+
+    // =========================================================================
+    // NON-BLOCKING LIVE OSM OVERPASS RIVER GEOMETRY UPGRADE (8s TIMEOUT)
+    // =========================================================================
+
+    function stitchOsmGeomToPolyline(data) {
+      const segments = [];
+
+      (data.elements || []).forEach(el => {
+        if (el.type === 'way' && Array.isArray(el.geometry) && el.geometry.length >= 2) {
+          segments.push(el.geometry.map(pt => [pt.lat, pt.lon]));
+        } else if (el.type === 'relation' && Array.isArray(el.members)) {
+          el.members.forEach(m => {
+            if (m.type === 'way' && Array.isArray(m.geometry) && m.geometry.length >= 2) {
+              segments.push(m.geometry.map(pt => [pt.lat, pt.lon]));
+            }
+          });
+        }
+      });
+
+      if (segments.length === 0) return null;
+
+      let startIdx = 0;
+      let maxLat = -90;
+      let startRev = false;
+
+      segments.forEach((seg, idx) => {
+        if (seg[0][0] > maxLat) {
+          maxLat = seg[0][0];
+          startIdx = idx;
+          startRev = false;
+        }
+        if (seg[seg.length - 1][0] > maxLat) {
+          maxLat = seg[seg.length - 1][0];
+          startIdx = idx;
+          startRev = true;
+        }
+      });
+
+      const visited = new Set([startIdx]);
+      let mainstem = startRev ? [...segments[startIdx]].reverse() : [...segments[startIdx]];
+      const MAX_JUMP_MILES = 4.0;
+
+      while (visited.size < segments.length) {
+        const tail = mainstem[mainstem.length - 1];
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        let bestRev = false;
+
+        for (let i = 0; i < segments.length; i++) {
+          if (visited.has(i)) continue;
+          const seg = segments[i];
+          const dStart = haversineMiles(tail, seg[0]);
+          const dEnd = haversineMiles(tail, seg[seg.length - 1]);
+
+          if (dStart < bestDist) {
+            bestDist = dStart;
+            bestIdx = i;
+            bestRev = false;
+          }
+          if (dEnd < bestDist) {
+            bestDist = dEnd;
+            bestIdx = i;
+            bestRev = true;
+          }
+        }
+
+        if (bestIdx === -1 || bestDist > MAX_JUMP_MILES) break;
+
+        visited.add(bestIdx);
+        const nextSeg = bestRev ? [...segments[bestIdx]].reverse() : [...segments[bestIdx]];
+        if (haversineMiles(tail, nextSeg[0]) < 0.01) {
+          nextSeg.shift();
+        }
+        mainstem = mainstem.concat(nextSeg);
+      }
+
+      if (mainstem[0][0] < mainstem[mainstem.length - 1][0]) {
+        mainstem.reverse();
+      }
+      const lats = mainstem.map(p => p[0]);
+      const latSpan = Math.max(...lats) - Math.min(...lats);
+      if (mainstem.length < 20 || latSpan < 0.5) return null;
+
+      return mainstem;
+    }
+
+    async function fetchLiveOsmRiver(forceSnap) {
+      const query = `[out:json][timeout:8];(way["waterway"="river"]["name"~"Killik",i](67.85,-154.60,69.05,-153.70);relation["waterway"="river"]["name"~"Killik",i](67.85,-154.60,69.05,-153.70););out geom;`;
+
+      for (const mirrorUrl of OVERPASS_MIRRORS) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const res = await fetch(mirrorUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'data=' + encodeURIComponent(query),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
+          if (!res.ok) continue;
+          const data = await res.json();
+          const stitched = stitchOsmGeomToPolyline(data);
+          if (!stitched) continue;
+
+          activeRiverCoords = stitched;
+          riverSourceMode = 'OSM LIVE';
+          updateRiverStatusHUD(true);
+
+          if (forceSnap || Object.keys(savedPositions).length === 0) {
+            if (forceSnap) {
+              savedPositions = {};
+              persistPositions();
+            }
+            renderAllLayers();
+          } else {
+            computedRiverPositions = computeRiverPositions(activeRiverCoords);
+            layerGroups.river.clearLayers();
+            riverPolyline = L.polyline(activeRiverCoords, {
+              color: '#22d3ee',
+              weight: 3,
+              opacity: 0.9,
+              dashArray: '8 6',
+              className: 'river-glow'
+            }).addTo(layerGroups.river);
+          }
+
+          if (forceSnap) {
+            showToast('Snapped all sectors to live OpenStreetMap Killik River');
+          }
+          return;
+        } catch (err) {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      riverSourceMode = 'CANON';
+      updateRiverStatusHUD(false);
+      if (forceSnap) {
+        savedPositions = {};
+        persistPositions();
+        renderAllLayers();
+        showToast('Snapped to USGS Killik River centerline');
+      }
+    }
+
+    function updateRiverStatusHUD(isOsmLive) {
+      const pill = document.getElementById('riverStatusPill');
+      const dot = document.getElementById('riverStatusDot');
+      const text = document.getElementById('riverStatusText');
+
+      if (isOsmLive) {
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/60 text-cyan-200 font-semibold';
+        dot.className = 'w-2 h-2 rounded-full bg-cyan-400 hud-pulse';
+        text.textContent = 'RIVER LOCKED (OSM LIVE)';
+      } else {
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-semibold';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 hud-pulse';
+        text.textContent = 'RIVER LOCKED (CANON)';
+      }
+    }
+
+    function autoSnapToRiver(triggerOsm) {
+      savedPositions = {};
+      persistPositions();
+      renderAllLayers();
+      showToast('Snapping all pins onto Killik River centerline...');
+      if (triggerOsm) {
+        fetchLiveOsmRiver(true);
+      }
+    }
+
+    function resetCanonDefaults() {
+      savedPositions = {};
+      window.BAKED_CALIBRATION = null;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      activeRiverCoords = USGS_KILLIK_RIVER.map(pt => [pt[0], pt[1]]);
+      riverSourceMode = 'CANON';
+      updateRiverStatusHUD(false);
+      renderAllLayers();
+      fitCorridor();
+      showToast('Reset to default Killik River coordinates');
+    }
+
+    // =========================================================================
+    // DOWNLOAD CALIBRATED HTML (PERMANENTLY BAKES CALIBRATED COORDINATES)
+    // =========================================================================
+
+    function downloadCalibratedHTML() {
+      try {
+        const bakedObj = {};
+        LOCATIONS.forEach(loc => {
+          const ll = markersById[loc.id]?.getLatLng();
+          if (ll) {
+            bakedObj[loc.id] = [Number(ll.lat.toFixed(6)), Number(ll.lng.toFixed(6))];
+          }
+        });
+
+        // Clone the live document so we can cleanly strip Leaflet's runtime DOM before saving
+        const clone = document.documentElement.cloneNode(true);
+
+        // Reset #map to clean empty container so Leaflet initializes fresh on load
+        const mapClone = clone.querySelector('#map');
+        if (mapClone) {
+          mapClone.innerHTML = '';
+          mapClone.className = '';
+          mapClone.removeAttribute('style');
+          mapClone.removeAttribute('tabindex');
+        }
+
+        // Hide right dossier card and toast in saved snapshot
+        const dosClone = clone.querySelector('#dossierCard');
+        if (dosClone) dosClone.classList.add('hidden');
+
+        const toastClone = clone.querySelector('#toast');
+        if (toastClone) {
+          toastClone.textContent = '';
+          toastClone.classList.remove('opacity-100');
+          toastClone.classList.add('opacity-0');
+        }
+
+        // Reset calibration toggle checkbox to unlocked=false on fresh open
+        const dragToggleClone = clone.querySelector('#toggleDragPins');
+        if (dragToggleClone) dragToggleClone.removeAttribute('checked');
+
+        // Inject baked calibration coordinates into the dedicated script tag
+        const bakedScript = clone.querySelector('#baked-calibration');
+        if (bakedScript) {
+          bakedScript.textContent = `window.BAKED_CALIBRATION = ${JSON.stringify(bakedObj)};`;
+        }
+
+        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'isolation_tactical_map_calibrated.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('Downloaded isolation_tactical_map_calibrated.html');
+      } catch (err) {
+        console.error('Calibrated HTML export failed:', err);
+        showToast('HTML export failed — see console');
+      }
+    }
+
+    // =========================================================================
+    // UI CONTROLS, SIDEBAR & SPOILER-FREE BIO / LANDMARK INSPECTOR
+    // =========================================================================
+
+    function buildSidebarList() {
+      const container = document.getElementById('sectorList');
+      container.innerHTML = '';
+
+      LOCATIONS.forEach(loc => {
+        const colors = toneToColors(loc.statusTone);
+        const btn = document.createElement('button');
+        btn.className =
+          'w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-slate-900/65 hover:bg-slate-800/90 border border-slate-800/80 hover:border-slate-700 text-left transition group';
+        btn.onclick = () => jumpToLocation(loc.id);
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${colors.dot};"></span>
+            <span class="text-[11px] font-mono font-bold text-slate-300 w-12 flex-shrink-0">${loc.shortCode || loc.code}</span>
+            <span class="text-xs text-slate-200 truncate group-hover:text-white">${loc.name.replace('Base Camp 1 — ', '')}</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function jumpToLocation(id) {
+      const marker = markersById[id];
+      if (!marker) return;
+      const ll = marker.getLatLng();
+      map.flyTo([ll.lat, ll.lng], 12, { duration: 0.75 });
+      openDossier(id);
+    }
+
+    function zoomToRapidsSector5() {
+      const s04 = markersById['S04']?.getLatLng();
+      const s05 = markersById['S05']?.getLatLng();
+      const rapids = markersById['HAZ-SR']?.getLatLng();
+      if (s04 && s05 && rapids) {
+        const bounds = L.latLngBounds([s04, rapids, s05]).pad(0.28);
+        map.fitBounds(bounds, { animate: true, duration: 0.8 });
+        openDossier('HAZ-SR');
+      }
+    }
+
+    function openDossier(id) {
+      const loc = LOCATIONS.find(l => l.id === id);
+      if (!loc) return;
+
+      const colors = toneToColors(loc.statusTone);
+      const ll = markersById[id]?.getLatLng();
+      const coordStr = ll ? `${ll.lat.toFixed(4)}°N, ${Math.abs(ll.lng).toFixed(4)}°W` : '--';
+
+      document.getElementById('dosCode').textContent = loc.shortCode || loc.code;
+      const statusEl = document.getElementById('dosStatus');
+      statusEl.textContent = loc.status;
+      statusEl.style.background = colors.bg;
+      statusEl.style.borderColor = colors.border;
+      statusEl.style.color = colors.text;
+
+      document.getElementById('dosName').textContent = loc.name;
+      document.getElementById('dosMeta').textContent = `${loc.meta} • ${coordStr}`;
+
+      const bodyEl = document.getElementById('dosBody');
+
+      if (loc.type === 'landmark') {
+        bodyEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/40 space-y-1.5">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-semibold">How It Got Its Name</div>
+            <p class="text-slate-200 leading-relaxed">${loc.originStory}</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">River &amp; Canyon Specifications</div>
+            <ul class="space-y-1.5 text-slate-300">
+              ${loc.specs
+                .map(
+                  item => `
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 mt-0.5">▸</span>
+                  <span>${item}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      } else if (loc.type === 'basecamp') {
+        bodyEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Staging Overview</div>
+            <p class="text-slate-300 leading-relaxed">${loc.background}</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Facility Capabilities</div>
+            <ul class="space-y-1.5 text-slate-300">
+              ${loc.specs
+                .map(
+                  item => `
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-0.5">▸</span>
+                  <span>${item}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        // Spoiler-free Contestant Bio
+        bodyEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2.5">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Background</div>
+              <div class="text-slate-100 font-medium mt-0.5">${loc.background}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Mindset</div>
+              <p class="text-slate-300 leading-relaxed mt-0.5">${loc.mindset}</p>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Specialty</div>
+              <p class="text-slate-300 leading-relaxed mt-0.5">${loc.specialty}</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Personal Item</div>
+            <div class="text-slate-200 font-medium">${loc.personalItem}</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">10-Item Arctic Loadout</div>
+            <ol class="space-y-1.5 text-slate-300">
+              ${loc.loadout
+                .map(
+                  (item, idx) => `
+                <li class="flex items-start gap-2">
+                  <span class="font-mono text-[10px] text-slate-500 mt-0.5 w-4 flex-shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+                  <span>${item}</span>
+                </li>`
+                )
+                .join('')}
+            </ol>
+          </div>
+        `;
+      }
+
+      document.getElementById('dossierCard').classList.remove('hidden');
+    }
+
+    function closeDossier() {
+      document.getElementById('dossierCard').classList.add('hidden');
+    }
+
+    function toggleSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const btn = document.getElementById('btnOpenSidebar');
+      if (show) {
+        sb.classList.remove('-translate-x-[120%]');
+        btn.classList.add('hidden');
+      } else {
+        sb.classList.add('-translate-x-[120%]');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function setBasemap(key) {
+      if (!basemaps[key] || activeBasemapKey === key) return;
+      map.removeLayer(basemaps[activeBasemapKey]);
+      basemaps[key].addTo(map);
+      activeBasemapKey = key;
+
+      ['satellite', 'topo', 'dark'].forEach(k => {
+        const el = document.getElementById(`base-${k}`);
+        if (!el) return;
+        if (k === key) {
+          el.className = 'basemap-btn px-2 py-2 rounded-lg text-[10px] font-mono font-semibold border transition bg-cyan-500/20 border-cyan-400/70 text-cyan-200';
+        } else {
+          el.className = 'basemap-btn px-2 py-2 rounded-lg text-[10px] font-mono font-semibold border transition bg-slate-900/70 border-slate-700/70 text-slate-400 hover:text-slate-200';
+        }
+      });
+    }
+
+    function toggleLayer(name, visible) {
+      if (!layerGroups[name]) return;
+      if (visible) {
+        layerGroups[name].addTo(map);
+      } else {
+        map.removeLayer(layerGroups[name]);
+      }
+    }
+
+    function setDragMode(unlocked) {
+      isDragUnlocked = unlocked;
+      const badge = document.getElementById('dragBadge');
+      badge.textContent = unlocked ? 'UNLOCKED' : 'LOCKED';
+      badge.className = unlocked
+        ? 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40'
+        : 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
+
+      Object.values(markersById).forEach(m => {
+        if (unlocked) m.dragging.enable();
+        else m.dragging.disable();
+      });
+
+      showToast(unlocked ? 'Calibration Mode ON — drag any sector or pin' : 'Calibration Mode LOCKED');
+    }
+
+    function fitCorridor() {
+      if (riverPolyline) {
+        map.fitBounds(riverPolyline.getBounds().pad(0.1));
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // KML EXPORT (Markers, 2-Sq-Mi Geofences & Killik River Centerline)
+    // =========================================================================
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function exportKML() {
+      try {
+        const riverCoordStr = activeRiverCoords.map(p => `${p[1].toFixed(6)},${p[0].toFixed(6)},0`).join(' ');
+        const rapidsLat = markersById['HAZ-SR']?.getLatLng()?.lat;
+
+        const placemarks = LOCATIONS.map(loc => {
+          const ll = markersById[loc.id]?.getLatLng();
+          if (!ll) return '';
+          const desc = loc.originStory || loc.background || loc.meta;
+          let kml = `
+    <Placemark>
+      <name>${escapeXml((loc.shortCode || loc.code) + ' — ' + loc.name)}</name>
+      <description>${escapeXml(desc)}</description>
+      <Point><coordinates>${ll.lng.toFixed(6)},${ll.lat.toFixed(6)},0</coordinates></Point>
+    </Placemark>`;
+
+          if (loc.hasGeofence) {
+            const lockNorth = loc.id === 'S05' && !savedPositions['S05'] ? rapidsLat : undefined;
+            const box = getTwoSqMiBounds(ll.lat, ll.lng, lockNorth);
+            box.push(box[0]);
+            const ring = box.map(p => `${p[1].toFixed(6)},${p[0].toFixed(6)},0`).join(' ');
+            kml += `
+    <Placemark>
+      <name>${escapeXml(loc.code + ' — 2-Sq-Mi Sector Geofence')}</name>
+      <Polygon>
+        <outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>`;
+          }
+          return kml;
+        }).join('');
+
+        const kmlDoc = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Isolation — Killik River Corridor (${riverSourceMode})</name>
+    <Placemark>
+      <name>Killik River Centerline</name>
+      <LineString><coordinates>${riverCoordStr}</coordinates></LineString>
+    </Placemark>${placemarks}
+  </Document>
+</kml>`;
+
+        const blob = new Blob([kmlDoc], { type: 'application/vnd.google-earth.kml+xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'isolation_killik_corridor.kml';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported isolation_killik_corridor.kml');
+      } catch (err) {
+        console.error('KML export failed:', err);
+        showToast('KML export failed — see console');
+      }
+    }
+
+    // Boot map safely once DOM is ready
+    window.addEventListener('DOMContentLoaded', initMap);
+  </script>
+
+</body></html>
